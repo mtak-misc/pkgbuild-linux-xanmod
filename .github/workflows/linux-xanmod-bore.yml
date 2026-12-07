@@ -170,7 +170,6 @@ jobs:
             else
               echo "sed -i 's/0001-bore.patch/${NEW}/g' PKGBUILD || true"
             fi
-            sed -i '/0002-sched-fair-Prefer-full-idle-SMT-cores.patch/d' PKGBUILD
           fi
           if  [ "${{ github.event.inputs.new_kernel_patch_ver }}" != "" ] && [ "${{ github.event.inputs.new_kernel_patch_ver }}" != "${OLDPATCHVERSION}" ]; then
             curl -LO https://sourceforge.net/projects/xanmod/files/releases/${BRANCH}/${KERNEL_MAJOR}.${MINORVERSION}.${{ github.event.inputs.new_kernel_patch_ver }}-xanmod${NEWXANMOD}/patch-${KERNEL_MAJOR}.${MINORVERSION}.${{ github.event.inputs.new_kernel_patch_ver }}-xanmod${NEWXANMOD}.xz
