@@ -66,8 +66,8 @@ jobs:
       - name: Apply patches
         run: |
           cd linux-xanmod-bore
-          
-          sed -i -e '/scripts\/config --enable STACK_VALIDATION/a \
+
+          sed -i -e '/scripts\/config --enable \(CONFIG_\)\?STACK_VALIDATION/a \
             echo "CFLAGS_gud_connector.o += -O2" >> drivers/gpu/drm/gud/Makefile' PKGBUILD
 
           sed -i -e '/cat \.config/a \
