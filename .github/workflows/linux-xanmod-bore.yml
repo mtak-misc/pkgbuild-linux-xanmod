@@ -159,6 +159,7 @@ jobs:
               fi
             fi
 
+            echo ${MATCH}
             echo $(sha256sum 0001-bore.patch)
             sed -i '/^ unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;$/c\-unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_NONE;\n+unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;' ./0001-bore.patch
             sed -i '/util_est_update/d' ./0001-bore.patch
