@@ -149,10 +149,11 @@ jobs:
               # single mode: copy the first 0001-linux${KERNEL_MAJOR}.${MINORVERSION}-*bore*.patch found and name it 0001-bore.patch
               MATCH=$(ls ${SRC_DIR}/0001-linux${KERNEL_MAJOR}.${MINORVERSION}-*bore*.patch 2>/dev/null | head -n1 || true)
               OLD=$(sha256sum 0001-bore.patch | awk '{ print $1}' 2>/dev/null || echo "")
+              rm 0001-bore.patch
               if [ -z "${MATCH}" ]; then
                 echo "No matching 0001-linux*bore*.patch found in ${SRC_DIR}" >&2
               #  exit 1
-                curl -L https://raw.githubusercontent.com/CachyOS/kernel-patches/refs/heads/master/${KERNEL_MAJOR}.${MINORVERSION}/sched/0001-bore.patch -o 0001-bore.patch
+              #  curl -L https://raw.githubusercontent.com/CachyOS/kernel-patches/refs/heads/master/${KERNEL_MAJOR}.${MINORVERSION}/sched/0001-bore.patch -o 0001-bore.patch
               else
                 cp "${MATCH}" ./0001-bore.patch
               fi
