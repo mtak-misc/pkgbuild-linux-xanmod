@@ -159,6 +159,7 @@ jobs:
               fi
             fi
 
+            cat ./0001-bore.patch
             sed -i '/^ unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;$/c\-unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_NONE;\n+unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;' ./0001-bore.patch
             sed -i '/util_est_update/d' ./0001-bore.patch
             sed -i 's|7410,6 +7470,15|7410,5 +7470,14|g' ./0001-bore.patch
